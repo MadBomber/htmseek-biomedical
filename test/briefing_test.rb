@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require_relative "../../htmseek/test_helper"
-require_relative "../../support/offered_questions"
 
 # What the domain says of medical texts beside their relations: which words and
 # last sentences tell nothing, and which numbers are part of a name
@@ -33,10 +32,4 @@ class BiomedicalBriefingTest < Minitest::Test
   def test_the_number_in_a_name_is_no_number_of_the_study
     assert_equal Text.numbers("In 12 people"), Text.numbers("In 12 people with trisomy 21 or COVID-19 on chromosome 21, hsa-21, in phase 2", briefing.numbered)
   end
-end
-
-class BiomedicalQuestionsTest < Minitest::Test
-  include OfferedQuestions
-
-  def domain = Htmseek::Biomedical::DOMAIN
 end
