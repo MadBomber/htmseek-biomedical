@@ -21,6 +21,7 @@ module Htmseek
         listing: 'For "which drugs are given for asthma": about asthma, type chemical.',
         types: { "chemical" => "drugs", "biological_process" => "treatments and procedures" },
         subjects: %w[leukemia exercise],
+        ignored: %w[patient patients],
         numbered: /\b(?:trisomy|chromosomes?|hsa|type|phase|grade|covid)[- ]\d+\b/i,
         closing: /regist|clinicaltrials|copyright|©/i
       )
