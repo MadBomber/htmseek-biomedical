@@ -5,7 +5,7 @@ module Htmseek
     # What people and robots are told about medical texts
     module Words
       WORDING = Wording.new(
-        reader: "medical researcher", documents: "medical articles", mentions: "genes, diseases and drugs", subject: "medicine", corpus: "PubMed",
+        reader: "medical researcher", documents: "medical articles", mentions: "genes, diseases and drugs", subject: "medicine",
         examples: [ "obstructive sleep apnea in children", "does exercise help people think more clearly", "myeloid leukemia of Down syndrome",
                     "caregivers under stress", "muscle strength in the last 5 years",
                     "What does the immune system look like in people with Down syndrome?", "Which drugs are studied in leukemia?",
@@ -15,7 +15,7 @@ module Htmseek
 
       # The robots were measured with these words. Whoever changes one measures them again.
       BRIEFING = Briefing.new(
-        text: "abstract", topic: "disease", act: "treatment",
+        topic: "disease", act: "treatment",
         named: { "disease" => "diseases", "gene" => "genes", "drug" => "drugs", "treatment" => "treatments" },
         sought: %w[drugs genes diseases treatments],
         listing: 'For "which drugs are given for asthma": about asthma, type chemical.',

@@ -25,6 +25,16 @@ class BiomedicalPromptsTest < Minitest::Test
     assert_equal TOLD["prompts"]["answers"], words.put(Crew::Skeptic::ANSWERS, question: "Why?")
   end
 
+  # What stands under a copied answer
+  def test_the_texts = assert_equal("PubMed abstracts", words.texts)
+
+  # Somebody who asks for a chart of these asks for all, and of nothing else that is a kind
+  def test_the_words_for_everything
+    before = %w[all everything any disease drug chemical gene treatment topic journal pubmed entity heading year]
+
+    assert_equal Crew::Text.words(before.join(" ")).sort, words.everything.sort
+  end
+
   def test_the_tools
     TOLD["tools"].each do |name, told|
       tool = Tools.const_get(name).new(Run.new(words))
