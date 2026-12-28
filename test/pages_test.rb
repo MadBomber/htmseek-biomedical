@@ -14,7 +14,9 @@ class BiomedicalPagesTest < ActionDispatch::IntegrationTest
     pages = [ @medical, @plain ].map { page_of(it) }
 
     assert_equal [ %w[biomedical.karyogram], [] ], pages.map { |page| page["views"]["overview"].map { it["id"] } }
-    assert_equal "genes, diseases and drugs", pages.first["wording"]["mentions"]
+    assert_equal [ "genes, diseases and drugs", "diseases, drugs and genes", "Down syndrome" ], pages.first["wording"].values_at("mentions", "looked_up", "hub")
+    assert_equal [ "names", nil, nil ], pages.last["wording"].values_at("mentions", "looked_up", "hub")
+    assert_equal "the day a trial was registered", Htmseek::Health.dated(@medical.domain)
     assert_equal [ true, false ], pages.map { |page| page["kinds"].any? { it["type"] == "gene" } }
   end
 
