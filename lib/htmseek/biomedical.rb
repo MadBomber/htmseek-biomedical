@@ -23,8 +23,6 @@ module Htmseek
     # them itself registers the same.
     MESH = Vocabulary.new(name: "mesh", title: "MeSH", item: "heading", address: "https://meshb.nlm.nih.gov/record/ui?ui=%s")
 
-    KARYOGRAM = View.new(id: "biomedical.karyogram", slot: :overview, title: "Karyogram", script: "/plugins/biomedical/karyogram.js", domain: "biomedical", order: 10)
-
     DOMAIN = Domain.new(
       name: "biomedical", title: "Biomedical",
       profiles: %w[biomedical], profile_dir: Pathname(__dir__).join("../../config/domains").expand_path,
