@@ -12,7 +12,7 @@ class BiomedicalPromptsTest < Minitest::Test
 
   TOLD = JSON.parse(File.read(File.join(__dir__, "prompts.json")))
 
-  def words = @words ||= Crew::Words.of(HtmseekTestRows.dataset)
+  def words = @words ||= Crew::Words.of(HtmseekTestRows.dataset(documents: [ { **HtmseekTestRows.article(1, "Trisomy"), kind: "pubmed" } ], domain: Htmseek::Biomedical::DOMAIN))
 
   def instructions
     { "librarian" => Crew::Librarian, "cataloguer" => Crew::Cataloguer, "analyst" => Crew::Analyst, "writer" => Crew::Writer, "skeptic" => Crew::Skeptic }
