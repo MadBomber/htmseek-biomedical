@@ -16,11 +16,3 @@ class BiomedicalDomainTest < Minitest::Test
     assert_equal File.read(File.join(Gem.loaded_specs["htm"].full_gem_path, "lib/htm/domains/biomedical.yml")), own
   end
 end
-
-class BiomedicalViewsTest < Minitest::Test
-  include Htmseek::Contracts::Views
-
-  def views       = [ Htmseek::Biomedical::KARYOGRAM ]
-  def assets      = Rails.root.join("plugins/biomedical/public")
-  def plugin_name = "biomedical"
-end

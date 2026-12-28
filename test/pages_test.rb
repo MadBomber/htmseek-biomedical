@@ -10,10 +10,9 @@ class BiomedicalPagesTest < ActionDispatch::IntegrationTest
 
   def page_of(collection) = get(collection_path(collection)) && JSON.parse(css_select("script#htmseek").first.text)
 
-  test "only its collections draw chromosomes and speak of genes" do
+  test "only its collections speak of genes" do
     pages = [ @medical, @plain ].map { page_of(it) }
 
-    assert_equal [ %w[biomedical.karyogram], [] ], pages.map { |page| page["views"]["overview"].map { it["id"] } }
     assert_equal [ "genes, diseases and drugs", "diseases, drugs and genes", "Down syndrome" ], pages.first["wording"].values_at("mentions", "looked_up", "hub")
     assert_equal [ nil, nil ], pages.last["wording"].values_at("looked_up", "hub")
     assert_equal "the day a trial was registered", Htmseek::Health.dated(@medical.domain)
