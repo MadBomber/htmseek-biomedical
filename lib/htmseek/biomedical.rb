@@ -19,7 +19,9 @@ module Htmseek
         EntityKind.new(type: "cell_line",          label: "Cell line",          plural: "Cell lines")
       ],
       wording: Wording.new(reader: "medical researcher", documents: "medical articles", mentions: "genes, diseases and drugs",
-                           subject: "medicine", corpus: "PubMed")
+                           subject: "medicine", corpus: "PubMed",
+                           examples: [ "obstructive sleep apnea in children", "does exercise help people think more clearly", "myeloid leukemia of Down syndrome",
+                                       "caregivers under stress", "muscle strength in the last 5 years" ])
     )
   end
 end
