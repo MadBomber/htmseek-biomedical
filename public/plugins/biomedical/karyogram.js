@@ -6,7 +6,7 @@
 //
 // Both chromosomes of a pair have the same bands: one for each article, oldest
 // at the top. The waist is the first day of the year `split`, so what is above
-// it is older. A band is brighter the more entities its article names. A probe
+// it is older. A band is stronger the more entities its article names. A probe
 // marks the left one where the text names a subject and the right one where
 // MeSH lists it.
 //
@@ -17,7 +17,7 @@ import { s, h, day, plural } from '/js/ui.js';
 
 const RAMP = [1, 2, 3, 4, 5, 6, 7].map(step => `var(--ramp-${step})`);
 const FOUND = 'var(--entity)', LISTED = 'var(--tag)', EDGE = 'var(--field)', BODY = `color-mix(in srgb, ${RAMP[0]}, ${RAMP[1]})`, GLOW = RAMP[3];
-const BAND = 9.5, HALF = 8.4, APART = 14.5, NECK = 8, CAP = 5.5, LABEL = 12, LINE = 15;
+const BAND = 9.5, HALF = 8.4, APART = 14.5, NECK = 8, CAP = 5.5, LABEL = 12, LINE = 15, REACH = 26;
 const BRIGHTEST = 16; // entities: only a few articles name more
 let made = 0;
 
@@ -46,7 +46,7 @@ function key(split) {
   const row = (mark, term, text) => h('div', h('dt', mark, term), h('dd', text));
   return h('dl.key', { 'aria-label': 'How to read the karyogram' },
     row(pair, 'Pair', 'a topic, the largest first'),
-    row(ramp, 'Band', 'an article, brighter when it names more entities'),
+    row(ramp, 'Band', 'an article, stronger when it names more entities'),
     split && row(waist, 'Waist', `January ${split}: older above, newer below`),
     row(swatch(FOUND), 'Left spot', 'the text names the probe'),
     row(swatch(LISTED), 'Right spot', 'MeSH lists the probe'));
@@ -102,7 +102,8 @@ export function halfWidth(y, top, bottom) {
 /** Where its middle is at y: the two of a pair bend away from each other, each a little differently. */
 export function middle(y, side, seed) {
   const bend = 3 + (seed * 7 % 5) * .5, sway = ((seed * 13 + side) % 3) * .7;
-  return side * (APART + bend * (y / 80) ** 2) + sway * Math.sin(y / 26);
+  const away = REACH * (1 - Math.exp(-bend * (y / 80) ** 2 / REACH)); // a long arm does not lean over to the next pair
+  return side * (APART + away) + sway * Math.sin(y / 26);
 }
 
 /** An outline of the part from y0 to y1. sag bows its ends, as bands are. */
