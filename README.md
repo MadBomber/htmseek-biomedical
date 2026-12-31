@@ -46,13 +46,16 @@ HTMSEEK_PLUGINS=plugins:../htmseek-biomedical bin/dev
 
 ### Tests
 
-The tests run inside HTMseek, with HTMseek's gems. `HTMSEEK_APP` names the checkout. Without it, `../htmseek` is taken.
+The tests run inside HTMseek, with HTMseek's gems. They are HTMseek's own tasks, run in its folder and given this one:
 
 ```sh
-HTMSEEK_APP=../htmseek rake test             # this plugin's own tests: the contract of a domain, and the names
-HTMSEEK_APP=../htmseek rake test:installed   # HTMseek's tests of this plugin as it is installed, with this folder in the place of the gem
-HTMSEEK_APP=../htmseek rake rubocop          # HTMseek's RuboCop, in its style
+cd ../htmseek
+bin/rails "htmseek:test:plugin[../htmseek-biomedical]"                          # this plugin's own tests: the contract of a domain, and the names
+bin/rails "htmseek:test:installed[../htmseek-biomedical]"                       # HTMseek's tests of this plugin as it is installed, with this folder in the place of the gem
+bin/rubocop --config ../htmseek-biomedical/.rubocop.yml ../htmseek-biomedical   # HTMseek's RuboCop, in its style
 ```
+
+In the owner's workspace the same three are `asgard test_check`, `asgard installed_check` and `asgard rubocop_check`, run in this folder; `HTMSEEK_APP` names the checkout of HTMseek for them, and without it `../htmseek` is taken. They are in `.loki`, which belongs to that workspace and needs its shared task files, so it does nothing elsewhere. There is no Rakefile.
 
 There are two kinds, and both are needed before a change is merged:
 
@@ -76,7 +79,7 @@ HTMSEEK_PLUGINS=test/fixtures/plugins:../htmseek-biomedical RUBYLIB=lib bin/rail
 
 No test asks the network, and none asks a language model.
 
-CI checks HTMseek out at `develop` beside this repository, prepares its database and runs the three tasks. It runs for every pull request and every push to `main`, once a week, and when it is started by hand, then against any branch of HTMseek (`htmseek_ref`).
+CI checks HTMseek out at `develop` beside this repository, prepares its database and runs the same three commands. It runs for every pull request and every push to `main`, once a week, and when it is started by hand, then against any branch of HTMseek (`htmseek_ref`).
 
 ## Changing it
 
