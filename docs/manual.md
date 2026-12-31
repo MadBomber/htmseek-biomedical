@@ -30,10 +30,10 @@ In a biomedical collection the models are asked for these nine kinds of name, an
 | Chemical | Chemicals | a drug, metabolite, reagent or other substance, such as cytarabine | 2 |
 | Gene | Genes | a gene or its protein product, by symbol or name, such as HMGN1 | 3 |
 | Biological process | Biological processes | a process or pathway in a cell or organism, such as apoptosis | 4 |
-| Anatomy | Anatomy | an organ, tissue or other part of the body | 5 |
+| Anatomy | Anatomy | an organ, tissue or other part of the body, such as atrioventricular canal | 5 |
 | Cell type | Cell types | a kind of cell in the body, such as cardiomyocyte | 6 |
 | Variant | Variants | a specific change in a DNA or protein sequence, such as p.Val600Glu | 7 |
-| Species | Species | an organism or group of organisms, by common or scientific name | 8 |
+| Species | Species | an organism or group of organisms, by common or scientific name, such as Mus musculus | 8 |
 | Cell line | Cell lines | a named line of cultured cells, such as HEK293 | none |
 
 A General collection has five other kinds instead: People, Organizations, Places, Products and Events.
