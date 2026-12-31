@@ -1,0 +1,37 @@
+# frozen_string_literal: true
+# htmseek-biomedical — the biomedical domain for HTMseek.
+#
+# The shared component tasks (quality gates, gem lifecycle, git, docs) come
+# from the project's repo_dev.loki, one directory up. HTMseek is an
+# application and no gem, so this plugin's tests and RuboCop run inside a
+# checkout of it, through the Rakefile: HTMSEEK_APP names the folder,
+# ../htmseek unless it is set.
+
+import_up "repo_dev.loki"
+
+class Tasks
+  @@gem_name ||= "htmseek-biomedical" # rubocop:disable Style/ClassVars -- asgard shares settings through class variables
+  @@quality_dirs = %w[lib].freeze # rubocop:disable Style/ClassVars
+
+  header "htmseek-biomedical v#{gem_version} — the biomedical domain for HTMseek"
+
+  desc "test", "Run this plugin's own tests, in the application (HTMSEEK_APP)"
+  def test(*)
+    sh "rake test"
+  end
+
+  desc "Run this plugin's own tests, in the application, which they load (quality gate)"
+  def test_check
+    run_gate(:test, "Tests", "rake test", summary: /\d+ runs,/)
+  end
+
+  desc "Run the application's tests of this plugin as it is installed, with this folder in the place of the gem (needs the application's test database)"
+  def installed_check
+    run_gate(:installed, "Installed", "rake test:installed", summary: /^Plugin .*\d+ runs,.*/)
+  end
+
+  desc "Run the application's RuboCop on this folder (quality gate)"
+  def rubocop_check
+    run_gate(:rubocop, "RuboCop", "rake rubocop", summary: /files inspected/)
+  end
+end
