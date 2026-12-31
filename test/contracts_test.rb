@@ -1,9 +1,8 @@
 # frozen_string_literal: true
 
-require_relative "../../htmseek/test_helper"
-require_relative "../../../lib/htmseek/contracts"
+require_relative "biomedical_case"
 
-# What the domain that comes with HTMseek promises
+# What the domain promises
 class BiomedicalDomainTest < Minitest::Test
   include Htmseek::Contracts::Domain
 
