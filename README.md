@@ -97,6 +97,11 @@ Three things to know before a word is changed:
 
 The examples of questions in `words.rb` and of names in the profile (Down syndrome, leukemia, cytarabine) are examples.
 
+## Releasing
+
+Nothing is released yet. A release is `asgard release` in the owner's workspace, on `main`: every quality gate, the package in `pkg/`, the tag `v<version>`, and the push to rubygems.org.
+HTMseek's manual has the whole procedure and what HTMseek's `Gemfile` does afterwards, under *Writing plugins > Releasing a plugin gem*.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The entity types and predicates of the profile are a subset of the Biolink Model, which is CC0.

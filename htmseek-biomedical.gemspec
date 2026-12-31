@@ -20,7 +20,8 @@ Gem::Specification.new do |spec|
   spec.metadata = {
     "source_code_uri"       => spec.homepage,
     "changelog_uri"         => "#{spec.homepage}/blob/main/CHANGELOG.md",
-    "rubygems_mfa_required" => "true"
+    "rubygems_mfa_required" => "true",
+    "allowed_push_host"     => "https://rubygems.org"
   }
 
   # config/ has the profile of the domain. test/ is in it, with prompts.json: the application's own test of what the

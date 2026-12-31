@@ -1,0 +1,11 @@
+# typos configuration: https://github.com/crate-ci/typos
+[default.extend-words]
+# Word stems in the regular expressions of lib/htmseek/biomedical/relations.rb, which match every ending:
+# exclud(e, es, ed, ing)
+exclud = "exclud"
+# stimulat(e, es, ion, or)
+stimulat = "stimulat"
+# "HSA", Homo sapiens chromosome (HSA21), in lib/htmseek/biomedical/words.rb
+hsa = "hsa"
+# regist(ry, ered, ration), a stem in the same file
+regist = "regist"
