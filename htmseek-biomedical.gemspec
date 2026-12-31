@@ -26,6 +26,6 @@ Gem::Specification.new do |spec|
 
   # config/ has the profile of the domain. test/ is in it, with prompts.json: the application's own test of what the
   # robots are told in a biomedical collection compares with that file
-  spec.files         = Dir.chdir(__dir__) { Dir.glob(%w[lib/**/*.rb config/**/*.yml test/**/*.rb test/**/*.json README.md CHANGELOG.md LICENSE]) }
+  spec.files         = Dir.chdir(__dir__) { Dir.glob(%w[lib/**/*.rb config/**/*.yml test/**/*.rb test/**/*.json docs/manual.md README.md CHANGELOG.md LICENSE]) }
   spec.require_paths = [ "lib" ]
 end

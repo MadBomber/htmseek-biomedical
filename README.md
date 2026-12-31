@@ -11,6 +11,8 @@ A collection of HTMseek has a domain, which says how its texts are read. With th
 
 It reads nothing itself and asks nothing of the network. A source brings the texts: [htmseek-pubmed](https://github.com/MadBomber/htmseek-pubmed) needs this plugin, and any other source can fill a biomedical collection.
 
+What a biomedical collection looks like in HTMseek, for those who use it, is in [the manual of this plugin](docs/manual.md).
+
 ## Which HTMseek
 
 HTMseek is an application and no gem, so this gem cannot name it as a dependency. Version 0.1.0 is built against HTMseek's branch `develop` as of 2026-12-30, the state in which the plugins became gems. It uses only what HTMseek's guide lists as public (`docs/writing-plugins/api.md` there), and `test/names_test.rb` holds it to that.
@@ -83,7 +85,7 @@ CI checks HTMseek out at `develop` beside this repository, prepares its database
 
 ## Changing it
 
-HTMseek's `Gemfile.lock` names one revision of this gem; `main` may be ahead of it. A change that needs a change of HTMseek too is proved by starting CI by hand against HTMseek's branch, and is merged here first. HTMseek's manual says how, under *Writing plugins > A plugin as a gem*.
+HTMseek's `Gemfile.lock` names one revision of this gem; `main` may be ahead of it. A change that needs a change of HTMseek too is proved by starting CI by hand against HTMseek's branch, and is merged here first. HTMseek's manual says how, under *Writing a plugin > The gem*.
 
 Three things to know before a word is changed:
 
@@ -100,7 +102,7 @@ The examples of questions in `words.rb` and of names in the profile (Down syndro
 ## Releasing
 
 Nothing is released yet. A release is `asgard release` in the owner's workspace, on `main`: every quality gate, the package in `pkg/`, the tag `v<version>`, and the push to rubygems.org.
-HTMseek's manual has the whole procedure and what HTMseek's `Gemfile` does afterwards, under *Writing plugins > Releasing a plugin gem*.
+HTMseek's manual has the whole procedure and what HTMseek's `Gemfile` does afterwards, under *Writing a plugin > The gem*.
 
 ## Licence
 
