@@ -19,7 +19,8 @@ class BiomedicalPromptsTest < Minitest::Test
 
   def instructions
     { "librarian" => Crew::Librarian, "cataloguer" => Crew::Cataloguer, "analyst" => Crew::Analyst, "writer" => Crew::Writer, "skeptic" => Crew::Skeptic }
-      .transform_values { it::PROMPT }.merge("counted" => Crew::Writer::COUNTED, "strict" => Crew::Skeptic::STRICT, "opening" => Crew::Skeptic::OPENING)
+      .transform_values { it::PROMPT }.merge("counted" => Crew::Writer::COUNTED, "strict" => Crew::Skeptic::STRICT, "opening" => Crew::Skeptic::OPENING,
+                                         "told" => Crew::Skeptic::TOLD, "came" => Crew::Skeptic::CAME, "against" => Crew::Skeptic::AGAINST)
   end
 
   def test_the_instructions
