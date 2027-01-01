@@ -1,6 +1,6 @@
 # htmseek-biomedical
 
-The biomedical domain for [HTMseek](https://github.com/MadBomber/htmseek), a Rails application that reads documents into an [HTM](https://github.com/MadBomber/htm) memory and lets you search them.
+**This gem is a plugin for [HTMseek](https://github.com/MadBomber/htmseek)**, a Rails application that reads documents into an [HTM](https://github.com/MadBomber/htm) memory and lets you search them. It adds the biomedical domain.
 
 A collection of HTMseek has a domain, which says how its texts are read. With this plugin a collection can be *Biomedical*. Then:
 
