@@ -15,7 +15,7 @@ What a biomedical collection looks like in HTMseek, for those who use it, is in 
 
 ## Which HTMseek
 
-HTMseek is an application and no gem, so this gem cannot name it as a dependency. Its version says which: the first two numbers are HTMseek's, so 0.4.x is for HTMseek 0.4, and HTMseek does not start with a plugin of another 0.x. The third number is this gem's own. Version 0.4.0 is built against HTMseek's branch `develop` as of 2026-12-30, the state in which the plugins became gems. It uses only what HTMseek's guide lists as public (`docs/writing-plugins/api.md` there), and `test/names_test.rb` holds it to that.
+HTMseek is an application and no gem, so this gem cannot name it as a dependency. Its version says which: the first two numbers are HTMseek's, so 0.4.x is for HTMseek 0.4, and HTMseek does not start with a plugin of another 0.x. The third number is this gem's own. Version 0.4.0 is built against HTMseek 0.4.0 on htm 0.4.1. It uses only what HTMseek's guide lists as public (`docs/writing-plugins/api.md` there), and `test/names_test.rb` holds it to that.
 
 It needs Ruby 4.1 or later, as HTMseek does, and no other gem.
 
@@ -29,7 +29,7 @@ bundle install
 
 and there is nothing else to do: **Plugins** in HTMseek lists *Biomedical*, and a new collection can have it as its domain.
 
-The gem is not released on rubygems.org. Bundler fetches it from this repository.
+The released versions are on [rubygems.org](https://rubygems.org/gems/htmseek-biomedical), and [CHANGELOG.md](CHANGELOG.md) says what each brought. For one of them in place of this repository the line is `gem "htmseek-biomedical", "~> 0.4.0"`.
 
 To run HTMseek without it, say so: `HTMSEEK_PLUGINS=plugins:-biomedical:-pubmed`. The word `plugins` stands for all that comes with HTMseek, and the PubMed plugin goes with it, since it does not start without this one. A collection whose domain is not installed is read as *General*. HTMseek's manual has the rest, under *Managing > Plugins*.
 
@@ -101,7 +101,7 @@ The examples of questions in `words.rb` and of names in the profile (Down syndro
 
 ## Releasing
 
-Nothing is released yet. A release is `asgard release` in the owner's workspace, on `main`: every quality gate, the package in `pkg/`, the tag `v<version>`, and the push to rubygems.org.
+A release is `asgard release` in the owner's workspace, on `main`: every quality gate, the package in `pkg/`, the tag `v<version>`, and the push to rubygems.org.
 HTMseek's manual has the whole procedure and what HTMseek's `Gemfile` does afterwards, under *Writing a plugin > The gem*.
 
 ## Licence
