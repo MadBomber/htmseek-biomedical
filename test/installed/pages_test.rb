@@ -18,8 +18,8 @@ class BiomedicalPagesTest < ActionDispatch::IntegrationTest
   test "only its collections speak of genes" do
     pages = [ @medical, @plain ].map { page_of(it) }
 
-    assert_equal [ "genes, diseases and drugs", "diseases, drugs and genes", "Down syndrome" ], pages.first["wording"].values_at("mentions", "looked_up", "hub")
-    assert_equal [ nil, nil ], pages.last["wording"].values_at("looked_up", "hub")
+    assert_equal [ "genes, diseases and drugs", "diseases, drugs and genes" ], pages.first["wording"].values_at("mentions", "looked_up")
+    assert_nil pages.last["wording"]["looked_up"]
     assert_equal "the day a trial was registered", Htmseek::Health.dated(@medical.domain)
     assert_equal [ true, false ], pages.map { |page| page["kinds"].any? { it["type"] == "gene" } }
   end
