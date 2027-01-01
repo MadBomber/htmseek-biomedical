@@ -62,7 +62,7 @@ In the owner's workspace the same three are `asgard test_check`, `asgard install
 There are two kinds, and both are needed before a change is merged:
 
 - **This plugin's own** are in `test/` here. They hold the domain to what HTMseek asks of every domain (`Htmseek::Contracts::Domain`), and the profile to the one that HTM has. They load the application, because the contract asks HTM for the profile. On a development machine that asks no database; where the application loads all of its code at once, as under CI, it does.
-- **HTMseek's tests of it** are in HTMseek, in `test/plugins/installed/biomedical`: what the rules of medical English make of the sentences that HTMseek's own tests read, what the robots are told word for word, and what the pages of a biomedical collection say. They name parts of HTMseek that are not public, so they cannot live here. They need HTMseek's test database.
+- **Those of HTMseek with this plugin installed** are in `test/installed/`. Each file there begins with a guard: in a run of this plugin's own tests it is one skipped test, which says so, and it asks for no database. They are: what the rules of medical English make of the sentences that HTMseek's own tests read, what the robots are told word for word, and what the pages of a biomedical collection say. They may name parts of HTMseek that are not public, which this plugin's own tests may not. They need HTMseek's test database.
 
 Set the database up once, as HTMseek's README says, with a service name of your own so that no real data is touched:
 
