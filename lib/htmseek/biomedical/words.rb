@@ -6,7 +6,7 @@ module Htmseek
     module Words
       WORDING = Wording.new(
         reader: "medical researcher", documents: "medical articles", mentions: "genes, diseases and drugs", subject: "medicine",
-        looked_up: "diseases, drugs and genes", hub: "Down syndrome", dated: "the day a trial was registered",
+        looked_up: "diseases, drugs and genes", dated: "the day a trial was registered",
         examples: [ "obstructive sleep apnea in children", "does exercise help people think more clearly", "myeloid leukemia of Down syndrome",
                     "caregivers under stress", "muscle strength in the last 5 years",
                     "What does the immune system look like in people with Down syndrome?", "Which drugs are studied in leukemia?",
@@ -30,13 +30,6 @@ module Htmseek
       QUESTIONS = [
         QuestionForm.new(pattern: /\A(?:what|which drugs?) treats? (?<name>.+?)\??\z/i, asks: "disease", answers: "chemical", text: "What treats %s?"),
         QuestionForm.new(pattern: /\Awhich genes are linked to (?<name>.+?)\??\z/i, asks: "disease", answers: "gene", text: "Which genes are linked to %s?")
-      ].freeze
-
-      # A treatment comes first, else a substance, else what the topic is about
-      OFFERS = [
-        Offer.new(text: "Does %s help people with %s?", of: :term, beside: "disease", only: /(?:therapy|training|exercise|rehabilitation|vaccination)\z/i),
-        Offer.new(text: "What do the trials report about %s in %s?", of: "chemical", beside: "disease", except: /\Aplacebo\z/i),
-        Offer.new(text: "What do the articles say about %s and %s?", of: :topic, beside: "disease")
       ].freeze
     end
   end

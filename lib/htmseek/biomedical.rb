@@ -27,7 +27,7 @@ module Htmseek
       name: "biomedical", title: "Biomedical",
       profiles: %w[biomedical], profile_dir: Pathname(__dir__).join("../../config/domains").expand_path,
       kinds: KINDS, relations: Reading::RELATIONS, wording: Words::WORDING, briefing: Words::BRIEFING,
-      questions: Words::QUESTIONS, offers: Words::OFFERS, vocabularies: [ MESH ],
+      questions: Words::QUESTIONS, vocabularies: [ MESH ],
       authorities: { "mesh" => "MeSH", "hgnc" => "HGNC genes", "go" => "Gene Ontology" }
     )
   end
