@@ -71,10 +71,6 @@ jobs:
         working-directory: htmseek
         run: bin/rails "htmseek:test:plugin[../htmseek-biomedical]"
 
-      # In one process: with several, a test of the application may start it anew from a worker, which then
-      # expects the worker's database behind HTMSEEK_DATABASE_URL.
       - name: Run the application's tests of this plugin as it is installed, with this folder in the place of the gem
         working-directory: htmseek
-        env:
-          HTMSEEK_TEST_WORKERS: "1"
         run: bin/rails "htmseek:test:installed[../htmseek-biomedical]"
