@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (not released)
+## 0.4.0 - 2027-01-01
 
 - The domain gives no `offers` and its words no `hub` any more: no page of HTMseek has read them since its overview went, and HTMseek takes both out of its plugin API (MadBomber/htmseek#67). Nothing looks or answers differently.
 - `test/prompts.json`: the skeptic has a line of its own for remarks, as HTMseek now tells it (MadBomber/htmseek#64). Measured with the real model, see there.
